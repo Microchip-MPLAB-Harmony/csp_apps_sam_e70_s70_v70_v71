@@ -578,7 +578,11 @@ static APP_TRANSFER_STATUS APP_SectorErase(uint32_t address)
  *
  * "noinline" attribute is used so that compiler does not make this function inline
  */
+#if defined(__ICCARM__) || defined(__IAR_SYSTEMS_ICC__)
+static __attribute__((noinline)) void delay_ms(uint32_t delay, char const * caller_name)
+#else
 static __attribute__((noinline, long_call)) void delay_ms(uint32_t delay, char const * caller_name)
+#endif
 {
     SYSTICK_DelayMs(delay);
 
@@ -597,7 +601,11 @@ static __attribute__((noinline, long_call)) void delay_ms(uint32_t delay, char c
  * This function can call any internal flash function which are defined with
  * "long_call" compiler attribute.
  */
+#if defined(__ICCARM__) || defined(__IAR_SYSTEMS_ICC__)
+__attribute__((section(".code_in_qspi"))) void blink_led(void)
+#else
 __attribute__((section(".code_in_qspi"),long_call)) void blink_led(void)
+#endif
 {
     delay_ms(1000, __FUNCTION__);
 
