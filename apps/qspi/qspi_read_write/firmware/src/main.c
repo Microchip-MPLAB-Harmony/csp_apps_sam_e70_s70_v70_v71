@@ -55,7 +55,7 @@
 
 // Conditional compilation based on device type
 // SAM V71 uses S25FL flash, SAM E70 uses SST26 flash
-#if defined(__SAMV71Q21B__) || defined(__SAMV71Q21A__) || defined(__SAMV71Q20B__) || defined(__SAMV71Q19B__)
+#if defined(_SAMV71Q21B_H_) || defined(_SAMV71Q21A_H_) || defined(_SAMV71Q20B_H_) || defined(_SAMV71Q19B_H_)
     #define USE_S25FL_FLASH
 #else
     #define USE_SST26_FLASH
