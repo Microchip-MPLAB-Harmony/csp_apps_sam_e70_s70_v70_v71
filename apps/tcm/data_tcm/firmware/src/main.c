@@ -64,13 +64,21 @@
  * This demo configures DTCM for 0x8000(32kb) length in project properties.
  * Total 64k memory is reserved (including ITCM of same length), however this
  * demo enables only DTCM.*/
-
+#if defined(__ICCARM__) || defined(__IAR_SYSTEMS_ICC__)
+static char writeBuffer[] @ ".dtcm" = "**** Data TCM Demo \
+****\r\n**** Demo uses TCM memory to handle cache coherency \
+****\r\n**** Type a buffer of 10 characters and observe it echo back \
+****\r\n**** LED toggles on each time buffer is echoed ****\r\n";
+static char readBuffer[READ_SIZE] @ ".dtcm" = {0};
+static char echoBuffer[READ_SIZE + 3] @ ".dtcm" = {0};
+#else
 static char __attribute__ ((tcm)) writeBuffer[] = "**** Data TCM Demo \
 ****\r\n**** Demo uses TCM memory to handle cache coherency \
 ****\r\n**** Type a buffer of 10 characters and observe it echo back \
 ****\r\n**** LED toggles on each time buffer is echoed ****\r\n";
 static char __attribute__ ((tcm)) readBuffer[READ_SIZE] = {};
 static char __attribute__ ((tcm)) echoBuffer[READ_SIZE + 3] = {};
+#endif
 
 /* Application Status Data */
 static char failureMessage[] = "\r\n\r\n**** Data transfer error ****\r\n";
