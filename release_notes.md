@@ -3,6 +3,29 @@
 
 # Microchip MPLAB® Harmony 3 Release Notes
 
+## Harmony 3 peripheral library application examples for SAM E70/S70/V70/V71 family v3.6.2
+
+### Development kit and demo application support
+
+Following table provides number of peripheral library examples available for different development kits.
+
+| Development Kits  | MPLAB X applications |
+|:-----------------:|:-------------------:|
+| [SAM E70 Xplained Ultra Evaluation Kit](https://www.microchip.com/DevelopmentTools/ProductDetails/PartNO/DM320113) | 49 |
+| [SAM V71 Xplained Ultra Evaluation Kit](https://www.microchip.com/developmenttools/ProductDetails/atsamv71-xult) | 39 |
+
+### New Features
+
+- None
+
+### Bug fixes
+
+- Updated QSPI, SUPC and TCM demos for IAR compatibility
+
+### Known Issues
+
+- None
+
 ## Harmony 3 peripheral library application examples for SAM E70/S70/V70/V71 family v3.6.1
 
 ### Development kit and demo application support
